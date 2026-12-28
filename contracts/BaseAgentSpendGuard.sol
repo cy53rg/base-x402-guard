@@ -34,6 +34,15 @@ contract BaseAgentSpendGuard {
     error DailyCapExceeded();
     error ZeroPaymentRef();
     error PaymentRefAlreadyUsed();
+    error NonCustodialContract();
+
+    receive() external payable {
+        revert NonCustodialContract();
+    }
+
+    fallback() external payable {
+        revert NonCustodialContract();
+    }
 
     struct SpendPolicy {
         address owner;

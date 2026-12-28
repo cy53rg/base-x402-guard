@@ -458,6 +458,14 @@ export async function verifyBaseX402Eip3009(
   }
   const expectedPayTo = getAddress(expected.payTo);
   const requiredAmount = BigInt(expected.requiredAmountAtomic);
+  if (requiredAmount <= 0n) {
+    return {
+      valid: false,
+      reason: "Server misconfiguration: requiredAmountAtomic must be strictly greater than zero",
+      network: network.id,
+      caip2: network.caip2
+    };
+  }
 
   if (payment.x402Version !== X402_VERSION && payment.x402Version !== 1) {
     return {

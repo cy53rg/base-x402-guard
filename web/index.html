@@ -32,7 +32,8 @@
         <h1>base-x402-guard Workbench</h1>
         <p class="sub">Verify Base Mainnet/Sepolia RPC and USDC bytecode live, encode ERC-8021 Base Builder Code calldata suffixes, generate x402 v2 EIP-3009 USDC challenges, and simulate BaseAgentSpendGuard rules.</p>
       </div>
-      <div>
+      <div style="display:flex; gap:1rem; align-items:center;">
+        <a href="#demo">36s Demo Video</a>
         <a href="https://github.com/cy53rg/base-x402-guard" target="_blank">GitHub Repo</a>
       </div>
     </header>
@@ -77,6 +78,15 @@
         <pre id="outX402">Emits x402 v2 EIP-3009 USDC challenge for Base Mainnet (eip155:8453).</pre>
       </section>
     </div>
+
+    <section class="card" id="demo">
+      <h2>4. 36-Second Architecture &amp; Verification Walkthrough</h2>
+      <p class="sub">Walks through Base Mainnet/Sepolia Smart Wallet preflight, ERC-8021 Base Builder Codes, EIP-1271 x402 v2 rail, BaseAgentSpendGuard.sol (solc 0.8.28), and 12/12 passing Vitest tests.</p>
+      <video controls preload="metadata" style="width:100%; border-radius:10px; border:1px solid var(--border); background:#040812;">
+        <source src="./demo.webm" type="video/webm" />
+        Your browser does not support WebM video playback. <a href="./demo.webm">Download demo.webm</a>.
+      </video>
+    </section>
   </div>
   <script>
     const MARKER = "80218021802180218021802180218021";
