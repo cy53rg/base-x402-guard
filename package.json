@@ -1,0 +1,90 @@
+{
+  "name": "base-x402-guard",
+  "version": "0.1.0",
+  "description": "TypeScript SDK, 7-tool MCP server, CLI, ERC-8021 Base Builder Code encoder, hardened x402 v2 EIP-3009 middleware, non-custodial Solidity spend guard, and browser workbench for autonomous AI agents on Base.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "base-x402-guard": "./dist/cli/index.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./base": {
+      "types": "./dist/base/index.d.ts",
+      "import": "./dist/base/index.js"
+    },
+    "./builder-code": {
+      "types": "./dist/builder-code/index.d.ts",
+      "import": "./dist/builder-code/index.js"
+    },
+    "./x402": {
+      "types": "./dist/x402/index.d.ts",
+      "import": "./dist/x402/index.js"
+    },
+    "./policy": {
+      "types": "./dist/policy/index.d.ts",
+      "import": "./dist/policy/index.js"
+    },
+    "./mcp": {
+      "types": "./dist/mcp/server.d.ts",
+      "import": "./dist/mcp/server.js"
+    }
+  },
+  "files": [
+    "dist",
+    "contracts",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "dev:mcp": "tsx src/mcp/server.ts",
+    "dev:cli": "tsx src/cli/index.ts",
+    "clean": "node -e \"import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))\""
+  },
+  "keywords": [
+    "base",
+    "base-mainnet",
+    "base-sepolia",
+    "x402",
+    "eip-3009",
+    "erc-8021",
+    "builder-codes",
+    "eip-1271",
+    "coinbase-smart-wallet",
+    "usdc",
+    "mcp",
+    "model-context-protocol",
+    "ai-agents",
+    "solidity",
+    "preflight"
+  ],
+  "author": "MeshFrontLab",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cy53rg/base-x402-guard.git"
+  },
+  "homepage": "https://cy53rg.github.io/base-x402-guard/",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "viem": "^2.29.2",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.3",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.4"
+  }
+}
