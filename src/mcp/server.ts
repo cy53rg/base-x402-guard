@@ -14,6 +14,7 @@ import {
   extractBuilderCodeSuffix
 } from "../builder-code/index.js";
 import { evaluateSpendPolicy } from "../policy/index.js";
+import { evaluatePqReadiness } from "../pq/index.js";
 import {
   MemoryReplayStore,
   buildBaseX402Challenge,
@@ -212,6 +213,27 @@ export function createBaseX402GuardMcpServer(options?: BaseX402GuardMcpOptions):
     },
     async ({ policy, request }) => {
       const result = evaluateSpendPolicy(policy, request);
+      return asJsonText(result);
+    }
+  );
+
+  // 8. base_pq_readiness
+  server.tool(
+    "base_pq_readiness",
+    "Evaluate post-quantum readiness for a Base account, smart wallet, or x402 payment rail and return a deterministic PASS/WARN/FAIL score, findings, and ERC-4337/EIP-7932/ML-DSA migration guidance.",
+    {
+      address: z.string().optional(),
+      chain: z.string().default("base-mainnet"),
+      outboundTxCount: z.number().int().nonnegative().default(0),
+      isSmartAccount: z.boolean().default(false),
+      staticUpgradeAdmin: z.boolean().default(false),
+      hardcodedEcrecoverOrBn254: z.boolean().default(false),
+      hasHybridReceipts: z.boolean().default(false),
+      hasCbom: z.boolean().default(false),
+      tlsHybridKex: z.boolean().default(false)
+    },
+    async (args) => {
+      const result = evaluatePqReadiness({ ...args, chain: args.chain ?? "base-mainnet" });
       return asJsonText(result);
     }
   );

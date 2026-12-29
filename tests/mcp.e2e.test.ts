@@ -12,7 +12,7 @@ function parseJson(res: unknown): Record<string, unknown> {
 }
 
 describe("base-x402-guard MCP server end-to-end", () => {
-  it("lists and invokes all 7 Base tools over InMemoryTransport", async () => {
+  it("lists and invokes all 8 Base tools over InMemoryTransport", async () => {
     const server = createBaseX402GuardMcpServer({
       preflightOptions: {
         rpcCall: async (method: string) => {
@@ -33,6 +33,7 @@ describe("base-x402-guard MCP server end-to-end", () => {
     expect(tools.map((t) => t.name).sort()).toEqual([
       "base_encode_builder_code",
       "base_evaluate_policy",
+      "base_pq_readiness",
       "base_preflight_contract",
       "base_preflight_network",
       "base_preflight_wallet",
@@ -51,6 +52,10 @@ describe("base-x402-guard MCP server end-to-end", () => {
 
     const badVerify = parseJson(await client.callTool({ name: "base_x402_verify_eip3009", arguments: { network: "mainnet", payTo: PAY_TO, requiredAmountAtomic: "100000", paymentHeader: "bad-header" } }));
     expect(badVerify.valid).toBe(false);
+
+    const pq = parseJson(await client.callTool({ name: "base_pq_readiness", arguments: { isSmartAccount: true, hasHybridReceipts: true, hasCbom: true, tlsHybridKex: true } }));
+    expect(pq.chain).toBe("base-mainnet");
+    expect(pq.pqReadiness).toBe("PASS");
 
     await client.close();
     await server.close();

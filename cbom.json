@@ -1,0 +1,127 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "metadata": {
+    "component": {
+      "name": "base-x402-guard",
+      "type": "application",
+      "version": "0.1.0"
+    }
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "name": "Base EIP-3009 Authorization Signatures (secp256k1)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "ECDSA-secp256k1"
+        }
+      },
+      "properties": [
+        { "name": "quantumStatus", "value": "VULNERABLE" },
+        { "name": "hndlRisk", "value": "LOW" },
+        { "name": "migrationTarget", "value": "ERC-4337 / EIP-1271 + EIP-7932 / ML-DSA-65" },
+        { "name": "location", "value": "src/x402/index.ts" }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "Coinbase Smart Wallet EIP-1271 Validator",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "EIP-1271"
+        }
+      },
+      "properties": [
+        { "name": "quantumStatus", "value": "WARN" },
+        { "name": "hndlRisk", "value": "LOW" },
+        { "name": "migrationTarget", "value": "ERC-4337 PQ validator module" },
+        { "name": "location", "value": "src/base/preflight.ts" }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "TLS 1.3 Key Exchange",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "parameterSetIdentifier": "X25519MLKEM768"
+        }
+      },
+      "properties": [
+        { "name": "quantumStatus", "value": "HYBRID" },
+        { "name": "hndlRisk", "value": "MITIGATED" },
+        { "name": "migrationTarget", "value": "ML-KEM-768/1024" }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "Hybrid Receipt Signing (ML-DSA-65)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "Ed25519+ML-DSA-65"
+        }
+      },
+      "properties": [
+        { "name": "quantumStatus", "value": "HYBRID" },
+        { "name": "hndlRisk", "value": "LOW" },
+        { "name": "location", "value": "src/pq/index.ts" }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "Hybrid Receipt Signing Fallback (WOTS+-SHA256)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "Ed25519+WOTS+-SHA256"
+        }
+      },
+      "properties": [
+        { "name": "quantumStatus", "value": "HYBRID" },
+        { "name": "hndlRisk", "value": "LOW" },
+        { "name": "location", "value": "src/pq/index.ts" }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "Hybrid HNDL Envelope Encryption",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "parameterSetIdentifier": "X25519+ML-KEM-768"
+        }
+      },
+      "properties": [
+        { "name": "quantumStatus", "value": "HYBRID" },
+        { "name": "hndlRisk", "value": "MITIGATED" },
+        { "name": "location", "value": "src/pq/index.ts" }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "name": "Envelope Symmetric AEAD",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "parameterSetIdentifier": "AES-256-GCM"
+        }
+      },
+      "properties": [
+        { "name": "quantumStatus", "value": "PQ_SAFE" },
+        { "name": "hndlRisk", "value": "NONE" },
+        { "name": "location", "value": "src/pq/index.ts" }
+      ]
+    }
+  ]
+}
