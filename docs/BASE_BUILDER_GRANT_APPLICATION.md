@@ -9,7 +9,7 @@ Contact Email: `genesissolomondwh@gmail.com`
 X Handle: `@o_optiq` (`https://x.com/o_optiq`)
 
 ## 1. One-Liner
-Open-source Base AI agent preflight verifier, ERC-8021 Builder Code encoder, hardened x402 v2 EIP-3009 USDC middleware, 7-tool MCP server, and non-custodial Solidity spend guard for Base Mainnet (`8453`).
+Post-quantum hardened, open-source Base AI agent preflight verifier, ERC-8021 Builder Code encoder, hardened x402 v2 EIP-3009 USDC middleware, 8-tool MCP server (with NIST FIPS 203/204 PQ readiness & hybrid receipt signing), and non-custodial Solidity spend guard for Base Mainnet (`8453`).
 
 ## 2. Why Base & Ecosystem Fit
 Base is the leading onchain home for x402 agentic commerce and Coinbase Smart Wallet adoption. `base-x402-guard` gives Base AI agent builders a single MIT-licensed security and attribution rail:
@@ -17,6 +17,7 @@ Base is the leading onchain home for x402 agentic commerce and Coinbase Smart Wa
 - **Native ERC-8021 Base Builder Codes:** Every outgoing agent transaction or x402 challenge can embed verifiable ERC-8021 Schema 0 calldata attribution (`0x8021...8021`).
 - **Production x402 v2 Protection:** Defends paid Base APIs against malformed untrusted headers, expired/underpaid EIP-3009 authorizations, and cross-restart replay attacks via atomic `FileReplayStore`.
 - **Non-Custodial On-Chain Guardrail:** `contracts/BaseAgentSpendGuard.sol` caps per-transaction and 24-hour USDC spend without taking custody of user or agent funds.
+- **Post-Quantum Security & Cryptographic Agility (`src/pq/index.ts`, `cbom.json`):** Ships NIST FIPS 203 (`X25519+ML-KEM-768` + `AES-256-GCM`) HNDL-resistant envelope encryption, hybrid NIST FIPS 204 (`Ed25519+ML-DSA-65`) + zero-dependency `WOTS+-SHA256` receipt co-signing with 32-byte `SHA3-256` `pqCommitment` anchors, deterministic Base EOA/Smart Account quantum-readiness scoring (`base_pq_readiness` MCP tool), CycloneDX 1.6 `cbom.json`, and automated CI tamper/downgrade/budget tests.
 
 ## 3. 3-Month GTM & Milestone Plan (`$5,000` Ask)
 - **Month 1:** Deploy and verify `BaseAgentSpendGuard.sol` on Base Mainnet (`8453`) with live ERC-8021 Builder Code attribution, publish `base-x402-guard` v1.0 to npm, and list in public MCP registries.
