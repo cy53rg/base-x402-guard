@@ -27,4 +27,4 @@ Base is the leading onchain home for x402 agentic commerce and Coinbase Smart Wa
 ## 4. 60-Second Loom Walkthrough Script
 1. Open `https://cy53rg.github.io/base-x402-guard/` and click **Probe Base Live** against Base Mainnet USDC (`0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`).
 2. Append an ERC-8021 Base Builder Code suffix (`meshfrontlab`) and show the deterministic `0x8021...8021` marker.
-3. Build a Base Mainnet x402 v2 `PAYMENT-REQUIRED` header and run `npm test` in terminal showing all unit, EIP-3009 signing/replay, policy, and 7-tool MCP E2E tests passing.
+3. Build a Base Mainnet x402 v2 `PAYMENT-REQUIRED` header and run `npm test` in terminal showing all unit, EIP-3009 signing/replay, policy, and 8-tool MCP E2E tests passing (including `base_pq_readiness` and PQ tamper, downgrade, and payload-budget checks).
